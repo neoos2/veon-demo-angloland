@@ -1,0 +1,9 @@
+---
+// tel: link with a visible «Тел.:» label (address and phone always read apart).
+import type { Location } from "../data/site";
+interface Props { loc: Location; short?: boolean; class?: string; }
+const { loc, short = false, class: cls } = Astro.props;
+---
+<a class:list={["tel", cls]} href={`tel:${loc.phone}`} aria-label={`Зателефонувати в садочок ${loc.name}, ${loc.address}: ${loc.phoneFull}`}>
+  <span class="tel__label">Тел.:</span> <span class="tel__num">{short ? loc.phoneShort : loc.phoneFull}</span>
+</a>

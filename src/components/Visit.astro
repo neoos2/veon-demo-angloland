@@ -1,0 +1,68 @@
+---
+import StreetSign from "./StreetSign.astro";
+import PhoneLink from "./PhoneLink.astro";
+import { locations, socials } from "../data/site";
+---
+<section id="visit" class="visit" aria-labelledby="visit-title">
+  <div class="container">
+    <div class="visit__head">
+      <h2 id="visit-title" class="visit__title">Записатися на огляд</h2>
+      <p class="visit__lead">Приходьте подивитися садочок, познайомитися з вихователем і групою. Найшвидше — зателефонувати в садочок, який вам ближче.</p>
+    </div>
+    <div class="visit__grid">
+      <div class="visit__step">
+        <p class="visit__step-title"><span class="visit__step-no" aria-hidden="true">1</span>Оберіть садочок і зателефонуйте</p>
+        <ul class="visit__signs" data-rec="R-004">
+          {locations.map((l) => (
+            <li class="visit__sign">
+              <StreetSign loc={l} size="s" />
+              <PhoneLink loc={l} class="visit__tel" />
+            </li>
+          ))}
+        </ul>
+        <ul class="visit__channels" aria-label="Інші канали">
+          <li><a href={socials.instagram} target="_blank" rel="noopener">Instagram <span class="visually-hidden">(нова вкладка)</span></a></li>
+          <li><a href={socials.facebook} target="_blank" rel="noopener">Facebook <span class="visually-hidden">(нова вкладка)</span></a></li>
+          <li><a href={`mailto:${socials.email}`}>{socials.email}</a></li>
+        </ul>
+        <figure class="visit__photo">
+          <img src="img/facade-900.webp" srcset="img/facade-560.webp 560w, img/facade-900.webp 900w" sizes="(min-width: 1024px) 600px, 100vw" width="900" height="675" alt="Вхід до садочку АнглоЛенд: вивіска і вікна з лондонськими малюнками" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+
+      <div class="visit__step visit__step--form">
+        <p class="visit__step-title"><span class="visit__step-no" aria-hidden="true">2</span>Або залиште дані для запису</p>
+        <form class="form" aria-describedby="form-note" novalidate>
+          <div class="form__field">
+            <label for="f-name">Ім’я</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" />
+          </div>
+          <div class="form__field">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+          </div>
+          <div class="form__field">
+            <label for="f-age">Вік дитини</label>
+            <input id="f-age" name="age" type="text" inputmode="decimal" />
+          </div>
+          <fieldset class="form__field form__places">
+            <legend>Садочок</legend>
+            <div class="form__radios">
+              {locations.map((l, i) => (
+                <label class="radio-sign">
+                  <input type="radio" name="place" value={l.key} />
+                  <span><b>{l.street}, {l.number}</b> {l.name}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <button class="btn btn--primary btn--xl form__submit" type="submit" disabled aria-describedby="form-note">Надіслати заявку</button>
+          <p class="form__note" id="form-note">Онлайн-заявка з’явиться в повній версії сайту. Зараз записатися можна за телефоном садочку — номери в кроці 1.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelector(".visit .form")?.addEventListener("submit", (e) => e.preventDefault());
+</script>

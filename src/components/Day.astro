@@ -1,0 +1,75 @@
+---
+import { meals, menu } from "../data/site";
+---
+<section id="day" class="section section--tint day" aria-labelledby="day-title">
+  <div class="container day__grid">
+    <div class="day__intro">
+      <h2 id="day-title" class="section__title">День і меню</h2>
+      <p class="section__lead">У всіх садочках мережі — власна кухня і професійні кухарі, які щодня готують для дітей. У повному дні 5 прийомів їжі і дві прогулянки на власному майданчику, у неповному — 3 прийоми їжі і одна прогулянка.</p>
+      <figure class="day__photo">
+        <img src="img/kitchen-420.webp" width="420" height="280" alt="Кухар у формі на кухні садочку" loading="lazy" decoding="async" />
+        <figcaption>Власна кухня в кожному садочку</figcaption>
+      </figure>
+    </div>
+
+    <div class="menu" data-rec="R-008">
+      <div class="menu__head">
+        <h3 class="menu__title">Меню на тиждень</h3>
+        <div class="menu__tabs" role="tablist" aria-label="День тижня">
+          {menu.map((d, i) => (
+            <button class="menu__tab" type="button" role="tab" id={`tab-${i}`} aria-controls={`panel-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+              <span aria-hidden="true">{d.short}</span><span class="visually-hidden">{d.day}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {menu.map((d, i) => (
+        <div class="menu__panel" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} data-active={i === 0 ? "true" : "false"}>
+          <p class="menu__day">{d.day}</p>
+          <ol class="menu__meals">
+            {meals.map((m, j) => {
+              const [en, uk] = m.includes(" / ") ? m.split(" / ") : [m, ""];
+              return (
+                <li class="menu__meal">
+                  <p class="menu__meal-name"><span class="menu__meal-en">{en}</span>{uk && <span class="menu__meal-uk">{uk}</span>}</p>
+                  <ul class="menu__dishes">{d.items[j].map((x) => <li>{x}</li>)}</ul>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".menu");
+  if (root) {
+    root.classList.add("menu--tabs");
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>(".menu__tab"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(".menu__panel"));
+    const select = (idx: number, focus = false) => {
+      tabs.forEach((t, i) => {
+        const on = i === idx;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach((p, i) => { p.dataset.active = String(i === idx); });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        const k = e.key;
+        if (k === "ArrowRight" || k === "ArrowLeft" || k === "Home" || k === "End") {
+          e.preventDefault();
+          const n = k === "Home" ? 0 : k === "End" ? tabs.length - 1 : (i + (k === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          select(n, true);
+        }
+      });
+    });
+    const today = new Date().getDay(); // 1..5 = Mon..Fri
+    select(today >= 1 && today <= 5 ? today - 1 : 0);
+  }
+</script>

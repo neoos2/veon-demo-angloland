@@ -1,0 +1,43 @@
+---
+import DayScale from "./DayScale.astro";
+import PhoneLink from "./PhoneLink.astro";
+import { locations } from "../data/site";
+---
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="container hero__top" data-rec="R-001,S-R007,MA-R003,GA-R004">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title">Садочок повного дня з англійською у Львові</h1>
+      <p class="hero__facts"><span>1,5–6 років</span><span aria-hidden="true"> · </span><span>з 8:30 до 19:00</span><span class="hero__facts-more"><span aria-hidden="true"> · </span>4 адреси</span></p>
+      <p class="hero__lead">Мережа з чотирьох садочків АнглоЛенд з 2019 року. Англійська щодня: носії мови супроводжують дітей протягом дня, а заняття йдуть за курсом English Adventure від Oxford University Press. Власна кухня і 5 прийомів їжі.</p>
+    </div>
+    <div class="hero__action">
+      <a class="btn btn--primary btn--xl" href="#visit">Записатися на огляд</a>
+      <p class="hero__phones-title" id="hero-phones">Телефон садочку поруч з вами</p>
+      <ul class="hero__phones" aria-labelledby="hero-phones" data-rec="R-004,R-009,MA-R004,GA-R005">
+        {locations.map((l) => (
+          <li class="hero__phone">
+            <span class="hero__phone-place"><span class="hero__phone-street">{l.street}, {l.number}</span> <span class="hero__phone-name">{l.name}</span></span>
+            <PhoneLink loc={l} short class="hero__phone-link" />
+          </li>
+        ))}
+      </ul>
+    </div>
+    <figure class="hero__visual" data-rec="R-006,GA-R007">
+      <img src="img/lesson-hero-1000.webp" srcset="img/lesson-hero-560.webp 560w, img/lesson-hero-1000.webp 1000w" sizes="(min-width: 1024px) 40vw, 100vw" width="1000" height="800" alt="Вихователька в групі займається з двома дітьми картками за столом" fetchpriority="high" decoding="async" />
+      <figcaption>Заняття з вихователькою в групі</figcaption>
+    </figure>
+  </div>
+
+  <DayScale />
+
+  <div class="container hero__photos" data-rec="R-005,MA-R005,GA-R006">
+    <figure class="hero__photo">
+      <img src="img/kitchen-420.webp" width="420" height="280" alt="Кухар садочку на власній кухні" loading="lazy" decoding="async" />
+      <figcaption><b>Власна кухня в усіх садочках.</b> Професійні кухарі щодня готують 5 прийомів їжі.</figcaption>
+    </figure>
+    <figure class="hero__photo">
+      <img src="img/playground-420.webp" width="420" height="280" alt="Дівчинка в панамці на гойдалці на майданчику садочку" loading="lazy" decoding="async" />
+      <figcaption><b>Власні огороджені майданчики</b> з відеоспостереженням. Прогулянки двічі на день.</figcaption>
+    </figure>
+  </div>
+</section>

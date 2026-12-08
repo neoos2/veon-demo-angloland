@@ -1,0 +1,49 @@
+---
+import { team, safety, reviews } from "../data/site";
+---
+<section id="trust" class="section trust" aria-labelledby="trust-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="trust-title" class="section__title">Вихователі й безпека</h2>
+    </div>
+    <div class="team">
+      <figure class="team__photo">
+        <img src="img/teacher-900.webp" srcset="img/teacher-560.webp 560w, img/teacher-900.webp 900w" sizes="(min-width: 1024px) 520px, 100vw" width="900" height="675" alt="Вихователька займається з дітьми за столом у груповій кімнаті" loading="lazy" decoding="async" />
+      </figure>
+      <div class="team__text">
+        <p class="team__lead">Вихователі мають вищу педагогічну освіту і регулярно підвищують фах на професійних курсах, зокрема з першої домедичної допомоги.</p>
+        <ul class="team__list" aria-label="Вихователі груп">
+          {team.map((t) => (
+            <li><span class="team__group" lang="en">{t.group}</span><span class="team__name">Вихователь: {t.name}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="safety" data-rec="R-008">
+      <div class="safety__head">
+        <h3 class="safety__title">Безпека</h3>
+        <img class="safety__img" src="img/camera-420.webp" width="420" height="280" alt="Камера відеонагляду в груповій кімнаті" loading="lazy" decoding="async" />
+      </div>
+      <dl class="safety__list">
+        {safety.map((s) => (
+          <div><dt>{s.title}</dt><dd>{s.text}</dd></div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="reviews">
+      <h3 class="reviews__title">Відгуки батьків</h3>
+      <ul class="reviews__list">
+        {reviews.map((r) => (
+          <li>
+            <figure class="review">
+              <blockquote><p>{r.text}</p></blockquote>
+              <figcaption>{r.name}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+import StreetSign from "./StreetSign.astro";
+import PhoneLink from "./PhoneLink.astro";
+import FutureLink from "./FutureLink.astro";
+import { locations, prices } from "../data/site";
+---
+<section id="locations" class="section locations" aria-labelledby="locations-title" data-rec="R-006">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="locations-title" class="section__title">Чотири садочки у Львові</h2>
+      <p class="section__lead">У кожного садочку свій телефон. У всіх — власна кухня, власний огороджений майданчик з відеоспостереженням і повний день з 8:30 до 19:00.</p>
+    </div>
+    <ol class="loc-list" data-rec="R-002">
+      {locations.map((l) => (
+        <li class:list={["loc", { "loc--photo": !!l.photo }]}>
+          <div class="loc__sign">
+            <StreetSign loc={l} size="m" />
+            {l.isNew && <span class="tag-new">Нова локація</span>}
+            {l.photo && (
+              <div class="loc__media" data-reveal>
+                <img src={l.photo.src} srcset={l.photo.srcset} sizes="(min-width: 1024px) 300px, 100vw" width="420" height="315" alt={l.photo.alt} loading="lazy" decoding="async" />
+              </div>
+            )}
+          </div>
+          <div class="loc__facts">
+            <ul class="loc__list">
+              {l.facts.map((f) => <li>{f}</li>)}
+            </ul>
+          </div>
+          <div class="loc__contact">
+            <p class="loc__address">{l.address}</p>
+            <PhoneLink loc={l} class="loc__tel" />
+            <div class="loc__links">
+              <a class="link-arrow" href={l.map} target="_blank" rel="noopener">Як дістатися <span class="visually-hidden">до садочку {l.name} (Google Maps, нова вкладка)</span></a>
+              <FutureLink note="Розділ у розробці" class="loc__future">Сторінка садочку</FutureLink>
+            </div>
+          </div>
+          <dl class="loc__prices">
+            <div><dt>{prices.full.label} <span>8:30–19:00</span></dt><dd><span class="price">{prices.full.price}</span> {prices.full.unit}</dd></div>
+            <div><dt>Неповний, перший місяць <span>8:30–13:00</span></dt><dd><span class="price">{prices.part.price}</span> {prices.part.unit}</dd></div>
+          </dl>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

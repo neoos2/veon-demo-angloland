@@ -1,0 +1,12 @@
+---
+// Street-name plate in the spirit of the London murals inside the kindergartens.
+import type { Location } from "../data/site";
+interface Props { loc: Location; size?: "l" | "m" | "s"; tag?: string; }
+const { loc, size = "m", tag = "div" } = Astro.props;
+const Tag = tag as any;
+---
+<Tag class:list={["sign", `sign--${size}`]}>
+  <span class="sign__street"><span class="sign__type">{loc.streetType}</span> {loc.street}, {loc.number}</span>
+  <span class="sign__bar" aria-hidden="true"></span>
+  <span class="sign__name">АнглоЛенд {loc.name}</span>
+</Tag>

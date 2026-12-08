@@ -1,0 +1,48 @@
+---
+import FutureLink from "./FutureLink.astro";
+import PhoneLink from "./PhoneLink.astro";
+import { locations } from "../data/site";
+const nav = [
+  { href: "#locations", label: "Садочки" },
+  { href: "#locations", label: "Ціни" },
+  { href: "#programme", label: "Групи" },
+  { href: "#day", label: "День і меню" },
+  { href: "#trust", label: "Відгуки" },
+];
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="#hero" aria-label="АнглоЛенд — на початок сторінки">
+      <img src="logo.svg" alt="АнглоЛенд" width="98" height="47" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><FutureLink note="Розділ у розробці" class="site-nav__future">Галерея</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці" class="site-nav__future">Питання батьків</FutureLink></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--header" href="#visit"><span class="btn--header__full">Записатися на огляд</span><span class="btn--header__short">Огляд</span></a>
+    <details class="m-menu">
+      <summary class="m-menu__toggle"><span class="m-menu__icon" aria-hidden="true"></span>Меню</summary>
+      <div class="m-menu__panel">
+        <ul class="m-menu__list">
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="#visit">Записатися на огляд</a></li>
+          <li><FutureLink note="Розділ у розробці">Галерея</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Питання батьків</FutureLink></li>
+        </ul>
+        <ul class="m-menu__phones" data-rec="R-004">
+          {locations.map((l) => (
+            <li><span class="m-menu__addr">{l.name}, {l.address}</span><PhoneLink loc={l} /></li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>
+<script>
+  // Close the mobile menu after choosing an anchor.
+  const menu = document.querySelector<HTMLDetailsElement>(".m-menu");
+  menu?.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+</script>

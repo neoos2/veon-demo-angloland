@@ -1,0 +1,59 @@
+---
+import { groups, ageStarts, ageTicks, ageMin, ageMax, directions } from "../data/site";
+const pos = (a: number) => ((a - ageMin) / (ageMax - ageMin)) * 100;
+const fmt = (a: number) => String(a).replace(".", ",");
+---
+<section id="programme" class="section section--tint programme" aria-labelledby="programme-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="programme-title" class="section__title">Групи від 1,5 до 6 років</h2>
+      <p class="section__lead">Чотири вікові групи. Англійська щодня в кожній групі, а частина занять починається з певного віку.</p>
+    </div>
+
+    <div class="agescale" data-rec="R-008">
+      <div class="agescale__axis" aria-hidden="true">
+        <span class="agescale__axis-label">Вік, років</span>
+        <div class="agescale__ticks">
+          {ageTicks.map((a) => (
+            <span class:list={["agescale__tick", { "is-start": a === ageMin }, { "is-end": a === ageMax }, { "is-minor": a === 2 }]} style={`--x:${pos(a)}%`} data-v={fmt(a)}></span>
+          ))}
+        </div>
+      </div>
+      <ul class="agescale__rows">
+        {groups.map((g, i) => (
+          <li class="agescale__row" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <p class="agescale__label"><span class="agescale__name">{g.name}</span> <span class="agescale__range">{g.label}</span></p>
+            <div class="agescale__track"><span class="agescale__bar" style={`--from:${pos(g.from)}%;--to:${pos(g.to)}%`}></span></div>
+          </li>
+        ))}
+        {ageStarts.map((s, i) => (
+          <li class="agescale__row agescale__row--start" data-reveal style={`--reveal-delay:${(groups.length + i) * 60}ms`}>
+            <p class="agescale__label"><span class="agescale__name">{s.name}</span> <span class="agescale__range">{s.label}</span></p>
+            <div class="agescale__track"><span class="agescale__bar agescale__bar--start" style={`--from:${pos(s.from)}%;--to:100%`}></span></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="english">
+      <figure class="english__photo">
+        <img src="img/english-900.webp" srcset="img/english-560.webp 560w, img/english-900.webp 900w" sizes="(min-width: 1024px) 560px, 100vw" width="900" height="675" alt="Вихователька у футболці АнглоЛенд грає з двома дітьми в конструктор" loading="lazy" decoding="async" />
+      </figure>
+      <div class="english__text">
+        <h3 class="english__title">Англійська щодня</h3>
+        <p>У садочках працюють дівчата з країн, де англійська є державною. Вони супроводжують дітей під час режимних моментів — на прогулянці, під час їжі, у вільній грі — і коментують усе англійською.</p>
+        <p>Крім того, щодня в кожній групі — заняття з англійської за курсом <strong>English Adventure</strong> від Oxford University Press.</p>
+        <p class="english__note">Засновники садочку — викладачі англійської: це їхній фах і досвід.</p>
+      </div>
+    </div>
+
+    <div class="directions" data-rec="R-008">
+      <h3 class="directions__title">Що ще є в дні дитини</h3>
+      <ul class="directions__list">
+        {directions.map((d) => (
+          <li><p class="directions__name">{d.title}</p><p class="directions__text">{d.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

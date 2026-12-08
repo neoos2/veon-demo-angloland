@@ -1,0 +1,49 @@
+/* Hallmark · shape: day-scale timeline + street-sign list · genre: modern-minimal · theme: custom · job: book/visit · idea: "повний день англійською за шкалою" · vibe: "яскраво, чесно, по-лондонськи, для батьків"
+ * paper: #FFFFFF · accent: #FFE01B on #1218B8 · display: Geologica · body: Onest · hero: H1 + запис + 4 телефони + шкала дня з цінами · nav: sticky white bar, anchors + FutureLink · footer: light #EEF0FF, 4 addresses · imagery: client photos · signature: синя шкала дня 8:30–19:00 з тарифами і таблички вулиць 4 садочків
+ * axes: paper light/display geometric-sans/accent chromatic-yellow · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, only one location photo matches an address — other rows are typographic street signs */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  --color-bg: #FFFFFF;
+  --color-bg-2: #EEF0FF;
+  --color-text: #14163A;
+  --color-muted: #4A4E72;
+  --color-primary: #1218B8;
+  --color-primary-deep: #0D1290;
+  --color-accent: #FFE01B;
+  --color-signal: #D3121D;
+  --color-line: #D5D9F2;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-muted: #C9CCF6;
+  --color-track: #3D43CC;
+
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+
+  /* type scale 1.25 */
+  --fs-xs: 0.875rem;  /* 14 */
+  --fs-s: 1rem;       /* 16 */
+  --fs-m: 1.25rem;    /* 20 */
+  --fs-l: 1.5625rem;  /* 25 */
+  --fs-xl: clamp(1.75rem, 1.2rem + 2vw, 2.4375rem);   /* 28 → 39 */
+  --fs-h1: clamp(2.125rem, 1rem + 3.6vw, 3.8125rem);  /* 34 → 61 */
+
+  --radius: 12px;
+  --radius-sign: 6px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 104px;
+  --section-gap: var(--space-5);
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --space: 24px;
+  --container: 1280px;
+  --header-h: 64px;
+}
+@media (min-width: 1024px) {
+  :root { --space: 48px; --section-gap: var(--space-6); --header-h: 72px; }
+}

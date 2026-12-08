@@ -1,0 +1,76 @@
+---
+// Signature: the day 8:30 → 19:00 as a scale; tariffs are time segments.
+// Decorative tick numbers are rendered via CSS ::after{content:attr(data-v)}.
+import { prices } from "../data/site";
+const pos = (h: number) => ((h - 8.5) / 10.5) * 100;
+const ticks = [
+  { v: "8:30", h: 8.5, major: true },
+  { v: "10:00", h: 10 },
+  { v: "12:00", h: 12 },
+  { v: "13:00", h: 13, major: true },
+  { v: "15:00", h: 15 },
+  { v: "17:00", h: 17 },
+  { v: "19:00", h: 19, major: true },
+];
+const part = pos(13);
+---
+<div class="dayscale" aria-labelledby="dayscale-title">
+  <div class="container">
+    <h2 class="dayscale__title" id="dayscale-title">День у садочку і ціни</h2>
+
+    <!-- 768+: horizontal scale -->
+    <div class="hscale">
+      <div class="hscale__axis" aria-hidden="true">
+        {ticks.map((t) => (
+          <span class:list={["hscale__tick", { "is-major": t.major }, { "is-start": t.h === 8.5 }, { "is-end": t.h === 19 }]} style={`--x:${pos(t.h)}%`} data-v={t.v}></span>
+        ))}
+      </div>
+      <div class="hscale__row">
+        <div class="hscale__head">
+          <p class="hscale__meta"><span class="hscale__name">{prices.full.label}</span> <span class="hscale__hours">з 8:30 до 19:00</span></p>
+          <p class="hscale__price"><span class="price">{prices.full.price}</span> {prices.full.unit}</p>
+        </div>
+        <div class="hscale__track"><span class="hscale__fill" style="--w:100%"></span></div>
+      </div>
+      <div class="hscale__row">
+        <div class="hscale__head" style={`width:${part}%`}>
+          <p class="hscale__meta"><span class="hscale__name">{prices.part.label}</span> <span class="hscale__hours">з 8:30 до 13:00</span></p>
+          <p class="hscale__price"><span class="price">{prices.part.price}</span> {prices.part.unit}</p>
+        </div>
+        <div class="hscale__track"><span class="hscale__fill hscale__fill--part" style={`--w:${part}%`}></span></div>
+      </div>
+      <p class="hscale__note">Повний день: 5 прийомів їжі, прогулянки двічі на день, англійська щодня. Неповний день: 3 прийоми їжі, прогулянка раз на день, англійська щодня.</p>
+    </div>
+
+    <!-- < 768: vertical scale -->
+    <div class="vscale">
+      <div class="vscale__times" aria-hidden="true">
+        <span class="vscale__t" style="--y:0%" data-v="8:30"></span>
+        <span class="vscale__t" style={`--y:${part}%`} data-v="13:00"></span>
+        <span class="vscale__t" style="--y:100%" data-v="19:00"></span>
+      </div>
+      <div class="vscale__bars" aria-hidden="true">
+        <span class="vscale__bar vscale__bar--part" style={`--h:${part}%`}></span>
+        <span class="vscale__bar" style="--h:100%"></span>
+      </div>
+      <div class="vscale__labels">
+        <div class="vscale__label" style={`top:0;height:${part}%`}>
+          <p class="vscale__name">{prices.part.label}</p>
+          <p class="vscale__hours">з 8:30 до 13:00</p>
+          <p class="vscale__price"><span class="price">{prices.part.price}</span> {prices.part.unit}</p>
+        </div>
+        <div class="vscale__label" style={`top:${part}%;height:${100 - part}%`}>
+          <p class="vscale__name">{prices.full.label}</p>
+          <p class="vscale__hours">з 8:30 до 19:00</p>
+          <p class="vscale__price"><span class="price">{prices.full.price}</span> {prices.full.unit}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Drop the grow animation once played (keeps static state for later re-layouts and screenshots).
+  const scale = document.querySelector<HTMLElement>(".hscale");
+  if (scale) setTimeout(() => scale.classList.add("is-done"), 1400);
+</script>

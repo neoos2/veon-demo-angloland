@@ -1,0 +1,42 @@
+---
+import FutureLink from "./FutureLink.astro";
+import PhoneLink from "./PhoneLink.astro";
+import { locations, socials } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="container">
+    <ul class="site-footer__places">
+      {locations.map((l) => (
+        <li>
+          <p class="site-footer__name">АнглоЛенд {l.name}</p>
+          <p class="site-footer__addr">{l.address}</p>
+          <PhoneLink loc={l} />
+          <a class="site-footer__map" href={l.map} target="_blank" rel="noopener">Як дістатися <span class="visually-hidden">до садочку {l.name} (нова вкладка)</span></a>
+        </li>
+      ))}
+    </ul>
+    <div class="site-footer__bottom">
+      <a class="site-footer__logo" href="#hero" aria-label="АнглоЛенд — на початок сторінки"><img src="logo.svg" alt="АнглоЛенд" width="84" height="40" loading="lazy" /></a>
+      <ul class="site-footer__links">
+        <li><a href={socials.instagram} target="_blank" rel="noopener">Instagram <span class="visually-hidden">(нова вкладка)</span></a></li>
+        <li><a href={socials.facebook} target="_blank" rel="noopener">Facebook <span class="visually-hidden">(нова вкладка)</span></a></li>
+        <li><a href={`mailto:${socials.email}`}>{socials.email}</a></li>
+        <li><FutureLink note="Розділ у розробці">Галерея</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Питання батьків</FutureLink></li>
+      </ul>
+      <p class="site-footer__copy">© АнглоЛенд, садочки повного дня з англійською у Львові</p>
+    </div>
+  </div>
+</footer>
+<a class="mcta" href="#visit" aria-hidden="true" tabindex="-1">Записатися на огляд</a>
+<script>
+  const cta = document.querySelector<HTMLElement>(".mcta");
+  const hero = document.querySelector("#hero .hero__top");
+  const visit = document.querySelector("#visit");
+  if (cta && hero && visit && "IntersectionObserver" in window) {
+    let heroVisible = true, visitVisible = false;
+    const sync = () => cta.classList.toggle("is-shown", !heroVisible && !visitVisible);
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync(); }).observe(hero);
+    new IntersectionObserver(([e]) => { visitVisible = e.isIntersecting; sync(); }).observe(visit);
+  }
+</script>

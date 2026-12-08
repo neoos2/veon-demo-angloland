@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Locations from "../components/Locations.astro";
+import Programme from "../components/Programme.astro";
+import Day from "../components/Day.astro";
+import Trust from "../components/Trust.astro";
+import Visit from "../components/Visit.astro";
+import Footer from "../components/Footer.astro";
+import { locations, socials } from "../data/site";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", name: "АнглоЛенд", email: socials.email, sameAs: [socials.instagram, socials.facebook] },
+    ...locations.map((l) => ({
+      "@type": ["ChildCare", "Preschool"],
+      name: `АнглоЛенд ${l.name}`,
+      telephone: l.phone,
+      address: { "@type": "PostalAddress", streetAddress: l.address, addressLocality: "Львів", addressCountry: "UA" },
+    })),
+  ],
+};
+---
+<Base lang="uk" title="Садочок повного дня з англійською у Львові — АнглоЛенд, 4 адреси" description="Садочки АнглоЛенд у Львові: повний день з 8:30 до 19:00, англійська з носіями мови щодня, групи 1,5–6 років, власна кухня. 4 адреси. Запис на огляд">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Locations />
+  <Programme />
+  <Day />
+  <Trust />
+  <Visit />
+  <Footer slot="footer" />
+</Base>
